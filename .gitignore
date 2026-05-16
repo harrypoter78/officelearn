@@ -1,0 +1,141 @@
+# ============================================================================
+# Miscellaneous & System Files
+# ============================================================================
+*.class
+*.log
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# ============================================================================
+# IDE & Editor Configuration
+# ============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.sublime-project
+.sublime-workspace
+*.vim
+.vim/
+
+# ============================================================================
+# Flutter/Dart/Pub related
+# ============================================================================
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+pubspec.lock
+
+# ============================================================================
+# Symbolication & Obfuscation related
+# ============================================================================
+app.*.symbols
+app.*.map.json
+
+# ============================================================================
+# Android build artifacts
+# ============================================================================
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle/
+/android/gradle/
+android/.idea/
+android/local.properties
+
+# ============================================================================
+# iOS build artifacts
+# ============================================================================
+/ios/Flutter/Flutter.framework/
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/.last_build_id
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/Flutter.podspec
+/ios/Runner.xcworkspace/xcuserdata/
+
+# ============================================================================
+# Environment & Configuration files
+# ============================================================================
+.env
+.env.local
+.env.*.local
+
+# ============================================================================
+# Python related (test & temporary files)
+# ============================================================================
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg
+venv/
+env/
+.python-version
+
+# ============================================================================
+# Temporary & Test files (not part of production)
+# ============================================================================
+test_convert.txt
+test_docx.py
+*.tmp
+*.temp
+*.bak
+*.backup
+.tmp/
+
+# ============================================================================
+# Converter scripts (development utilities, not production code)
+# ============================================================================
+convert.sh
+convert_inline.py
+convert_md_to_docx.py
+markdown_to_docx.py
+md2docx_final.py
+md_to_docx_converter.py
+run_conversion.bat
+run_md_to_docx.bat
+validate_and_convert.py
+narasi_presentasi_officelearn.md
+
+# ============================================================================
+# Documentation files (keep only README.md)
+# ============================================================================
+# Files.txt
+QUICK_START.txt
+README_CONVERTER.md
+START_HERE.txt
+FILES_INDEX.txt
+
+# ============================================================================
+# System & Package Manager files
+# ============================================================================
+.packages
+.dart_tool/
+.flutter-plugins
+node_modules/
+package-lock.json
+yarn.lock
