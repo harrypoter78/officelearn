@@ -32,10 +32,14 @@ class CourseResultScreen extends StatelessWidget {
                   height: 120,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isPassed ? AppColors.success.withOpacity(0.1) : AppColors.warning.withOpacity(0.1),
+                    color: isPassed
+                        ? AppColors.success.withOpacity(0.1)
+                        : AppColors.warning.withOpacity(0.1),
                   ),
                   child: Icon(
-                    isPassed ? Icons.emoji_events : Icons.sentiment_dissatisfied,
+                    isPassed
+                        ? Icons.emoji_events
+                        : Icons.sentiment_dissatisfied,
                     size: 60,
                     color: isPassed ? AppColors.success : AppColors.warning,
                   ),
@@ -89,7 +93,9 @@ class CourseResultScreen extends StatelessWidget {
                               style: GoogleFonts.roboto(
                                 fontSize: 40,
                                 fontWeight: FontWeight.bold,
-                                color: isPassed ? AppColors.success : AppColors.warning,
+                                color: isPassed
+                                    ? AppColors.success
+                                    : AppColors.warning,
                               ),
                             ),
                             Text(
@@ -101,7 +107,8 @@ class CourseResultScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        progressColor: isPassed ? AppColors.success : AppColors.warning,
+                        progressColor:
+                            isPassed ? AppColors.success : AppColors.warning,
                         backgroundColor: AppColors.lightGrey.withOpacity(0.3),
                       ),
                       const SizedBox(height: 24),
@@ -140,7 +147,7 @@ class CourseResultScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.info_outline,
                         color: AppColors.primaryBlue,
                         size: 20,
@@ -186,9 +193,12 @@ class CourseResultScreen extends StatelessWidget {
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: isPassed ? AppColors.success : AppColors.primaryBlue,
+                          backgroundColor: isPassed
+                              ? AppColors.success
+                              : AppColors.primaryBlue,
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
                         child: Text(
                           isPassed ? 'Lihat Sertifikat' : 'Coba Lagi',
@@ -208,8 +218,10 @@ class CourseResultScreen extends StatelessWidget {
                     Navigator.pushReplacementNamed(context, AppRoutes.home);
                   },
                   style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 14, horizontal: 24),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Kembali ke Beranda'),
                 ),
@@ -422,7 +434,8 @@ class CourseResultHistoryScreen extends StatelessWidget {
                 style: GoogleFonts.roboto(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: result.isPassed ? AppColors.success : AppColors.warning,
+                  color:
+                      result.isPassed ? AppColors.success : AppColors.warning,
                 ),
               ),
             ),
@@ -444,7 +457,8 @@ class CourseResultHistoryScreen extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: result.isPassed
                             ? AppColors.success.withOpacity(0.1)
@@ -456,7 +470,9 @@ class CourseResultHistoryScreen extends StatelessWidget {
                         style: GoogleFonts.roboto(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: result.isPassed ? AppColors.success : AppColors.warning,
+                          color: result.isPassed
+                              ? AppColors.success
+                              : AppColors.warning,
                         ),
                       ),
                     ),

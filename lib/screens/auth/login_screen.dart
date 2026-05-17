@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:officelearn/constants/app_colors.dart';
-import 'package:officelearn/constants/app_routes.dart';
 import 'package:officelearn/providers/auth_provider.dart';
 import 'package:officelearn/widgets/common_widgets.dart';
-import 'package:officelearn/utils/validators.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -32,7 +30,8 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
     final authProvider = context.read<AuthProvider>();
-    final success = await authProvider.login(_emailController.text.trim(), _passwordController.text);
+    final success = await authProvider.login(
+        _emailController.text.trim(), _passwordController.text);
     setState(() => _isLoading = false);
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -41,7 +40,9 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacementNamed(context, '/home');
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authProvider.errorMessage ?? 'Login gagal'), backgroundColor: Colors.red),
+        SnackBar(
+            content: Text(authProvider.errorMessage ?? 'Login gagal'),
+            backgroundColor: Colors.red),
       );
     }
   }
@@ -69,7 +70,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         borderRadius: BorderRadius.all(Radius.circular(16)),
                       ),
-                      child: const Icon(Icons.tablet_mac, color: AppColors.white, size: 32),
+                      child: const Icon(Icons.tablet_mac,
+                          color: AppColors.white, size: 32),
                     ),
                     const SizedBox(width: 12),
                     Text(
@@ -106,8 +108,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'Email wajib diisi';
-                    if (!value.contains('@') || !value.contains('.')) return 'Format email tidak valid';
+                    if (value == null || value.isEmpty)
+                      return 'Email wajib diisi';
+                    if (!value.contains('@') || !value.contains('.'))
+                      return 'Format email tidak valid';
                     return null;
                   },
                 ),
@@ -118,8 +122,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _passwordController,
                   obscureText: _obscurePassword,
                   suffixIcon: IconButton(
-                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                    icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility),
+                    onPressed: () =>
+                        setState(() => _obscurePassword = !_obscurePassword),
+                    icon: Icon(_obscurePassword
+                        ? Icons.visibility_off
+                        : Icons.visibility),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -142,7 +149,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     Text(
                       'Belum punya akun? ',
-                      style: GoogleFonts.roboto(fontSize: 14, color: AppColors.softGrey),
+                      style: GoogleFonts.roboto(
+                          fontSize: 14, color: AppColors.softGrey),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.pushNamed(context, '/register'),
@@ -163,7 +171,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     Expanded(child: Divider()),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Text('atau', style: TextStyle(color: AppColors.softGrey)),
+                      child: Text('atau',
+                          style: TextStyle(color: AppColors.softGrey)),
                     ),
                     Expanded(child: Divider()),
                   ],

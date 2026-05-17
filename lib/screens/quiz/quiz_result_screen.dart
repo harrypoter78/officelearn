@@ -9,7 +9,6 @@ import 'package:officelearn/models/course_result.dart';
 import 'package:officelearn/providers/quiz_provider.dart';
 import 'package:officelearn/providers/course_provider.dart';
 import 'package:officelearn/providers/course_result_provider.dart';
-import 'package:officelearn/screens/courses/course_result_screen.dart';
 
 class QuizResultScreen extends StatelessWidget {
   final QuizResult result;
@@ -36,7 +35,9 @@ class QuizResultScreen extends StatelessWidget {
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isPassed ? AppColors.success.withOpacity(0.1) : AppColors.error.withOpacity(0.1),
+                color: isPassed
+                    ? AppColors.success.withOpacity(0.1)
+                    : AppColors.error.withOpacity(0.1),
               ),
               child: Icon(
                 isPassed ? Icons.emoji_events : Icons.sentiment_dissatisfied,
@@ -83,7 +84,8 @@ class QuizResultScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Skor Kamu',
-                    style: GoogleFonts.roboto(fontSize: 16, color: AppColors.softGrey),
+                    style: GoogleFonts.roboto(
+                        fontSize: 16, color: AppColors.softGrey),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -98,9 +100,12 @@ class QuizResultScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildScoreStat(Icons.check_circle, 'Benar', result.correctAnswers, AppColors.success),
-                      _buildScoreStat(Icons.cancel, 'Salah', result.wrongAnswers, AppColors.error),
-                      _buildScoreStat(Icons.timer, 'Waktu', result.timeTakenSeconds ~/ 60, AppColors.primaryBlue),
+                      _buildScoreStat(Icons.check_circle, 'Benar',
+                          result.correctAnswers, AppColors.success),
+                      _buildScoreStat(Icons.cancel, 'Salah',
+                          result.wrongAnswers, AppColors.error),
+                      _buildScoreStat(Icons.timer, 'Waktu',
+                          result.timeTakenSeconds ~/ 60, AppColors.primaryBlue),
                     ],
                   ),
                 ],
@@ -117,7 +122,10 @@ class QuizResultScreen extends StatelessWidget {
               animation: true,
               center: Text(
                 '${result.score}%',
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.white),
+                style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white),
               ),
             ),
             const SizedBox(height: 40),
@@ -130,14 +138,16 @@ class QuizResultScreen extends StatelessWidget {
                         final cId = courseId!;
                         final courseProvider = context.read<CourseProvider>();
                         final course = courseProvider.getCourseById(cId);
-                        final courseResultProvider = context.read<CourseResultProvider>();
-                        
+                        final courseResultProvider =
+                            context.read<CourseResultProvider>();
+
                         final courseResult = CourseResult(
                           id: 'result-${DateTime.now().millisecondsSinceEpoch}',
                           courseId: cId,
                           courseTitle: course?.title ?? 'Course',
                           score: result.score,
-                          attemptNumber: (courseResultProvider.getAttemptCount(cId) + 1),
+                          attemptNumber:
+                              (courseResultProvider.getAttemptCount(cId) + 1),
                           totalQuestions: result.totalQuestions,
                           correctAnswers: result.correctAnswers,
                           wrongAnswers: result.wrongAnswers,
@@ -145,10 +155,10 @@ class QuizResultScreen extends StatelessWidget {
                           isPassed: result.isPassed,
                           completedAt: result.completedAt,
                         );
-                        
+
                         courseResultProvider.addCourseResult(courseResult);
                         courseProvider.markCourseCompleted(cId);
-                        
+
                         Navigator.pushReplacementNamed(
                           context,
                           AppRoutes.courseResult,
@@ -159,14 +169,19 @@ class QuizResultScreen extends StatelessWidget {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isPassed ? AppColors.success : AppColors.primaryBlue,
+                      backgroundColor:
+                          isPassed ? AppColors.success : AppColors.primaryBlue,
                       foregroundColor: AppColors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                     ),
                     child: Text(
                       isPassed ? 'Ambil Sertifikat' : 'Coba Lagi',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.white),
+                      style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.white),
                     ),
                   ),
                 ),
@@ -179,8 +194,10 @@ class QuizResultScreen extends StatelessWidget {
                 Navigator.pushReplacementNamed(context, AppRoutes.home);
               },
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text('Kembali ke Beranda'),
             ),
@@ -205,7 +222,10 @@ class QuizResultScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           '$value',
-          style: GoogleFonts.roboto(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.black),
+          style: GoogleFonts.roboto(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: AppColors.black),
         ),
         Text(
           label,

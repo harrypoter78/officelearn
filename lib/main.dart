@@ -128,7 +128,7 @@ class CheckThemeMode extends StatelessWidget {
         if (settings.name == AppRoutes.certificateDetail) {
           final args = settings.arguments as Map<String, dynamic>;
           return MaterialPageRoute(
-            builder: (context) => CertificateDetailScreen(),
+            builder: (context) => const CertificateDetailScreen(),
             settings: RouteSettings(
               name: AppRoutes.certificateDetail,
               arguments: args,

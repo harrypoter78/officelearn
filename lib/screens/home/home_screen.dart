@@ -7,7 +7,6 @@ import 'package:officelearn/constants/app_routes.dart';
 import 'package:officelearn/services/dummy_data_service.dart';
 import 'package:officelearn/models/course.dart';
 import 'package:officelearn/providers/auth_provider.dart';
-import 'package:officelearn/widgets/common_widgets.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -18,7 +17,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final List<Course> _recommendedCourses = DummyDataService.courses.take(3).toList();
+  final List<Course> _recommendedCourses =
+      DummyDataService.courses.take(3).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +38,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [AppColors.homeGradientStart, AppColors.homeGradientEnd],
+                    colors: [
+                      AppColors.homeGradientStart,
+                      AppColors.homeGradientEnd
+                    ],
                   ),
                 ),
                 padding: const EdgeInsets.only(left: 20, top: 80, right: 20),
@@ -54,7 +57,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               radius: 24,
                               backgroundColor: AppColors.white,
                               child: Text(
-                                userName.isNotEmpty ? userName[0].toUpperCase() : 'U',
+                                userName.isNotEmpty
+                                    ? userName[0].toUpperCase()
+                                    : 'U',
                                 style: GoogleFonts.roboto(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
@@ -87,7 +92,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         IconButton(
                           onPressed: () {},
-                          icon: const Icon(Icons.notifications_outlined, color: AppColors.white),
+                          icon: const Icon(Icons.notifications_outlined,
+                              color: AppColors.white),
                         ),
                       ],
                     ),
@@ -106,14 +112,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       child: const Row(
                         children: [
-                          Icon(Icons.search, color: AppColors.softGrey, size: 20),
+                          Icon(Icons.search,
+                              color: AppColors.softGrey, size: 20),
                           SizedBox(width: 10),
                           Text(
                             'Cari course...',
-                            style: TextStyle(fontSize: 14, color: AppColors.softGrey),
+                            style: TextStyle(
+                                fontSize: 14, color: AppColors.softGrey),
                           ),
                         ],
                       ),
@@ -190,7 +199,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => Navigator.pushNamed(context, AppRoutes.courses),
+                        onTap: () =>
+                            Navigator.pushNamed(context, AppRoutes.courses),
                         child: Text(
                           'Lihat semua',
                           style: GoogleFonts.roboto(
@@ -229,7 +239,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     borderRadius: BorderRadius.circular(16),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: AppColors.black.withOpacity(0.05),
+                                        color:
+                                            AppColors.black.withOpacity(0.05),
                                         blurRadius: 10,
                                         offset: const Offset(0, 4),
                                       ),
@@ -243,15 +254,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                           width: 90,
                                           height: 90,
                                           decoration: BoxDecoration(
-                                            color: AppColors.primaryBlue.withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(12),
+                                            color: AppColors.primaryBlue
+                                                .withOpacity(0.1),
+                                            borderRadius:
+                                                BorderRadius.circular(12),
                                           ),
                                           child: Icon(
                                             course.category == 'word'
                                                 ? Icons.description
                                                 : course.category == 'excel'
-                                                ? Icons.bar_chart
-                                                : Icons.slideshow,
+                                                    ? Icons.bar_chart
+                                                    : Icons.slideshow,
                                             color: AppColors.primaryBlue,
                                             size: 36,
                                           ),
@@ -259,7 +272,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         const SizedBox(width: 16),
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 course.title,
@@ -275,17 +289,26 @@ class _HomeScreenState extends State<HomeScreen> {
                                               Row(
                                                 children: [
                                                   Container(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 3),
                                                     decoration: BoxDecoration(
-                                                      color: AppColors.primaryBlue.withOpacity(0.1),
-                                                      borderRadius: BorderRadius.circular(6),
+                                                      color: AppColors
+                                                          .primaryBlue
+                                                          .withOpacity(0.1),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6),
                                                     ),
                                                     child: Text(
                                                       course.level,
                                                       style: GoogleFonts.roboto(
                                                         fontSize: 11,
-                                                        fontWeight: FontWeight.w500,
-                                                        color: AppColors.primaryBlue,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color: AppColors
+                                                            .primaryBlue,
                                                       ),
                                                     ),
                                                   ),
@@ -302,10 +325,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                               const SizedBox(height: 8),
                                               LinearPercentIndicator(
                                                 lineHeight: 6.0,
-                                                percent: course.progress.clamp(0.0, 1.0),
-                                                backgroundColor: AppColors.lightGrey.withOpacity(0.3),
-                                                progressColor: AppColors.primaryBlue,
-                                                barRadius: const Radius.circular(3),
+                                                percent: course.progress
+                                                    .clamp(0.0, 1.0),
+                                                backgroundColor: AppColors
+                                                    .lightGrey
+                                                    .withOpacity(0.3),
+                                                progressColor:
+                                                    AppColors.primaryBlue,
+                                                barRadius:
+                                                    const Radius.circular(3),
                                                 padding: EdgeInsets.zero,
                                                 animation: true,
                                               ),
@@ -333,7 +361,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildStatCard({required IconData icon, required String label, required String value, required Color color}) {
+  Widget _buildStatCard(
+      {required IconData icon,
+      required String label,
+      required String value,
+      required Color color}) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
